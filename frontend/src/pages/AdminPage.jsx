@@ -31,7 +31,9 @@ export default function AdminPage() {
     if (!form.title || !form.problem_statement) return alert("Please fill title and problem statement")
     setLoading(true)
     try {
-      const { data } = await axios.post('http://localhost:8000/api/admin/create-test', form)
+      const { data } = await axios.post('/api/admin/create-test', form)
+
+
       setTestData(data)
     } catch (e) {
       alert("Error creating test: " + e.message)

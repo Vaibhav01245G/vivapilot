@@ -21,7 +21,7 @@ export default function Workspace({ sessionData, setSessionData, onNext }) {
     useEffect(() => {
     if (sessionData) {
       // Fetch the teacher's problem statement and constraints
-      axios.get(`http://localhost:8000/api/admin/test/${sessionData.test_code}`)
+      axios.get(/api/admin/test/${sessionData.test_code})
         .then(res => setTestDetails(res.data))
         .catch(err => console.error("Could not load test details"))
     }

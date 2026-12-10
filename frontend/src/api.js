@@ -1,6 +1,10 @@
 import axios from 'axios'
 
-const API = axios.create({ baseURL: '/api' })
+// If we are in production (deployed), use the relative path.
+// If we are in local development, use localhost:8000.
+const baseURL = import.meta.env.PROD ? '/api' : 'http://localhost:8000/api'
+
+const API = axios.create({ baseURL })
 
 export const submitCode = (payload) => API.post('/submit', payload)
 export const startViva = (submissionId) => API.post(`/viva/start/${submissionId}`)
