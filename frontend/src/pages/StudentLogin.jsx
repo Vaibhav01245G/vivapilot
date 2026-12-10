@@ -29,9 +29,7 @@ export default function StudentLogin({ setSessionData, onNext }) {
     
     try {
       // 1. Verify the Test Code exists in the teacher's database
-      await axios.get(/api/admin/test/${form.test_code})
-
-
+      await axios.get(`/api/admin/test/${form.test_code}`)
       
       // 2. Update the global state in App.jsx
       setSessionData({ ...form }) 
