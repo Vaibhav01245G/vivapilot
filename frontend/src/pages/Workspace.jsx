@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import Editor from '@monaco-editor/react'
 import { ArrowRight, Loader2 } from 'lucide-react'
-import { submitCode, startViva } from '../api'
+import { submitCode } from '../api'
 import axios from 'axios'
 
 const LANGUAGES = [
@@ -18,12 +18,12 @@ export default function Workspace({ sessionData, setSessionData, onNext }) {
   const [error, setError] = useState('')
   const [testDetails, setTestDetails] = useState(null)
 
-    useEffect(() => {
+  useEffect(() => {
     if (sessionData) {
-      // Fetch the teacher's problem statement and constraints
-      axios.get(/api/admin/test/${sessionData.test_code})
+      // Fetch the teacher's problem statement using the fixed relative URL
+      axios.get(`/api/admin/test/${sessionData.test_code}`)
         .then(res => setTestDetails(res.data))
-        .catch(err => console.error("Could not load test details"))
+        .catch(err => console.error("Could not load test details", err))
     }
   }, [sessionData])
 
@@ -54,17 +54,14 @@ export default function Workspace({ sessionData, setSessionData, onNext }) {
         language 
       })
       
-      // Start the viva session
-      const { data: viva } = await startViva(sub.submission_id)
-      
-      // Save questions and session ID to state
+      // Save questions and session ID to state directly from the submit response
       setSessionData({
         ...sessionData,
         code,
         language,
-        metrics: viva.metrics,
-        questions: viva.questions,
-        sessionId: viva.session_id
+        metrics: sub.metrics,
+        questions: sub.questions,
+        sessionId: sub.session_id 
       })
       onNext()
     } catch (e) {
